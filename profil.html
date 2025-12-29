@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap & Üye Ol | Calve Lezzet Kulübü</title>
+    <link rel="stylesheet" href="calve.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="calve.html">
+                    <img src="img/1880089.avif" alt="Calve Logo" class="nav-logo">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="calve.html">Ana Sayfa</a></li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">Ürünler <i class="fa fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="soslar.html">Diğer Soslar</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">Tarifler <i class="fa fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="aksamyemegi.html">Akşam Yemeği</a>
+                        <a href="pratik.html">Pratik Atıştırmalıklar</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-icons">
+             <a href="profil.html" class="user-icon" id="user-menu" style="display: flex; align-items: center; gap: 5px; text-decoration: none; color: #333;">
+    <i class="fas fa-user"></i>
+    <span id="user-name-display" style="font-size: 14px; font-weight: bold;"></span>
+</a>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-hero">
+        <div class="glass-container">
+            
+            <div class="form-section left">
+                <h2>Hoş Geldiniz</h2>
+                <p>Lezzet dolu sofralara geri dönün.</p>
+                <form onsubmit="event.preventDefault(); girisYap();">
+                    <div class="modern-input">
+                        <input type="email" required>
+                        <label>E-posta Adresi</label>
+                    </div>
+                    <div class="modern-input">
+                        <input type="password" required>
+                        <label>Şifre</label>
+                    </div>
+                    <button class="btn-shine">GİRİŞ YAP</button>
+                </form>
+            </div>
+
+            <div class="divider-vertical">
+                <span>VEYA</span>
+            </div>
+
+            <div class="form-section right">
+                <h2>Aramıza Katıl</h2>
+                <p>Sürpriz indirimler ve tarifler için üye ol.</p>
+                <form onsubmit="event.preventDefault(); kayitOl();">
+                    <div class="modern-input">
+                        <input type="text" required>
+                        <label>Ad Soyad</label>
+                    </div>
+                    <div class="modern-input">
+                        <input type="email" required>
+                        <label>E-posta</label>
+                    </div>
+                    <div class="modern-input">
+                        <input type="password" required>
+                        <label>Şifre Oluştur</label>
+                    </div>
+                    <button class="btn-shine btn-register-style">ÜYE OL</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="success-modal" class="custom-modal">
+        <div class="modal-content">
+            <div class="check-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>Aramıza Hoş Geldin!</h3>
+            <p>Kaydın başarıyla oluşturuldu. Calve lezzet dünyasının kapıları sana açıldı.</p>
+            <button onclick="modalKapat()">Harika!</button>
+        </div>
+    </div>
+
+
+
+    <footer class="footer">
+        <p>&copy; 2025 Calve Türkiye - Lezzet Kulübü</p>
+    </footer>
+
+ <script>
+        // --- 1. GLOBAL AYARLAR & SEPET (Mevcut kodların) ---
+        let sepetUrunleri = JSON.parse(localStorage.getItem('calveSepet')) || [];
+        window.addEventListener('load', function() {
+            sepetiGuncelle();
+            kullaniciKontrol(); // Sayfa açılınca kullanıcıyı kontrol et
+        });
+
+        // --- 2. KULLANICI İŞLEMLERİ (YENİ EKLENEN KISIM) ---
+        
+        // Kullanıcı giriş yapmış mı kontrol et
+        function kullaniciKontrol() {
+            const kayitliIsim = localStorage.getItem('calveKullaniciAdi');
+            const userDisplay = document.getElementById('user-name-display'); // Navbar'daki yazı alanı
+            const loginHero = document.querySelector('.login-hero'); // Giriş formlarının olduğu alan
+
+            if (kayitliIsim) {
+                // A. Navbar'ı Güncelle
+                if(userDisplay) {
+                    userDisplay.innerText = `Merhaba, ${kayitliIsim}`;
+                    // İkon rengini yeşil yapalım ki giriş yapıldığı belli olsun
+                    document.getElementById('user-menu').style.color = "#28a745"; 
+                }
+
+                // B. Profil Sayfasındaysak Formları Gizle, Hoşgeldin Paneli Göster
+                if (loginHero) {
+                    loginHero.innerHTML = `
+                        <div class="glass-container" style="flex-direction: column; text-align: center; padding: 50px;">
+                            <div style="font-size: 60px; color: #e30613; margin-bottom: 20px;">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <h2 style="color: #333; margin-bottom: 10px;">Hoş Geldin, ${kayitliIsim}!</h2>
+                            <p style="color: #666; margin-bottom: 30px;">Calve Lezzet Kulübü hesabın aktif.</p>
+                            
+                            <div style="display: flex; gap: 20px; justify-content: center;">
+                                <button onclick="window.location.href='calve.html'" class="btn-shine" style="width: auto; padding: 10px 30px;">Alışverişe Başla</button>
+                                <button onclick="cikisYap()" class="btn-shine" style="background: #666; width: auto; padding: 10px 30px;">Çıkış Yap</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Giriş Yap Fonksiyonu
+        function girisYap() {
+            // Giriş formundaki e-posta kutusunu buluyoruz
+            const emailInput = document.querySelector('.form-section.left input[type="email"]');
+            
+            if(emailInput && emailInput.value) {
+                // E-postanın '@' işaretinden önceki kısmını isim olarak alalım
+                let geciciIsim = emailInput.value.split('@')[0];
+                
+                // İlk harfi büyük yapalım
+                geciciIsim = geciciIsim.charAt(0).toUpperCase() + geciciIsim.slice(1);
+
+                // Hafızaya Kaydet
+                localStorage.setItem('calveKullaniciAdi', geciciIsim);
+
+                alert("Giriş başarılı! Yönlendiriliyorsunuz...");
+                setTimeout(() => { location.reload(); }, 1000); // Sayfayı yenile
+            }
+        }
+
+        // Kayıt Ol Fonksiyonu
+        function kayitOl() {
+            // Kayıt formundaki Ad Soyad kutusunu buluyoruz
+            const adInput = document.querySelector('.form-section.right input[type="text"]');
+            
+            if(adInput && adInput.value) {
+                // Hafızaya Kaydet
+                localStorage.setItem('calveKullaniciAdi', adInput.value);
+
+                // Pop-up aç
+                document.getElementById('success-modal').classList.add('show');
+            }
+        }
+
+        // Modal Kapatma (Kayıt sonrası)
+        function modalKapat() {
+            document.getElementById('success-modal').classList.remove('show');
+            location.reload(); // Sayfayı yenileyince "Hoşgeldin" ekranı gelecek
+        }
+
+        // Çıkış Yap Fonksiyonu
+        function cikisYap() {
+            if(confirm("Çıkış yapmak istediğinize emin misiniz?")) {
+                localStorage.removeItem('calveKullaniciAdi'); // İsim bilgisini sil
+                location.reload(); // Sayfayı yenile (Formlar geri gelir)
+            }
+        }
+
+        // --- 3. DİĞER FONKSİYONLAR (Sepet vb.) ---
+        function sepetiAc() { document.getElementById('side-cart').classList.add('active'); document.getElementById('cart-overlay').classList.add('active'); }
+        function sepetiKapat() { document.getElementById('side-cart').classList.remove('active'); document.getElementById('cart-overlay').classList.remove('active'); }
+        function sepetiGuncelle() {
+            // (Mevcut sepet kodların burada kalacak...)
+             const navCount = document.getElementById('cart-count');
+            const body = document.getElementById('cart-body');
+            let toplam = 0, adet = 0;
+            sepetUrunleri.forEach(u => { toplam += u.fiyat * u.adet; adet += u.adet; });
+            if(navCount) navCount.innerText = adet;
+            if(document.getElementById('cart-total-count')) document.getElementById('cart-total-count').innerText = adet;
+            if(document.getElementById('cart-total-price')) document.getElementById('cart-total-price').innerText = toplam.toFixed(2) + " TL";
+            if(body) {
+                body.innerHTML = sepetUrunleri.length ? '' : '<p>Sepet boş.</p>';
+                sepetUrunleri.forEach((u, i) => {
+                    body.innerHTML += `<div style="display:flex;gap:10px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:10px;">
+                        <img src="${u.resim}" width="50"><div><b>${u.ad}</b><br>${u.adet} adet</div></div>`;
+                });
+            }
+        }
+        function odemeYapSayfasinaGit() { if(sepetUrunleri.length>0) window.location.href="odeme.html"; else alert("Sepet boş!"); }
+        // Sayfa açılınca çalışır
+window.addEventListener('load', function() {
+    sepetiGuncelle(); // Mevcut sepet fonksiyonun
+    
+    // --- KULLANICI ADI GÖSTERME KODU ---
+    const kayitliIsim = localStorage.getItem('calveKullaniciAdi');
+    const userDisplay = document.getElementById('user-name-display');
+    
+    if (kayitliIsim && userDisplay) {
+        userDisplay.innerText = `Merhaba, ${kayitliIsim}`;
+        document.getElementById('user-menu').style.color = "#28a745"; // Giriş yapıldı rengi (Yeşil)
+        // Kullanıcı adına tıklayınca profil sayfasına gider
+        document.getElementById('user-menu').href = "profil.html";
+    }
+});
+    </script>
+</body>
+</html>

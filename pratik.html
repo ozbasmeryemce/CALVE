@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calve Pratik Atıştırmalıklar</title>
+    <link rel="stylesheet" href="calve.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Bu sayfaya özel Hero (Kapak) görseli - Daha eğlenceli ve renkli */
+        .snack-hero {
+            height: 40vh;
+            background: linear-gradient(rgba(227, 6, 19, 0.7), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1615937691194-97dbd3f3dc29?q=80&w=2070&auto=format&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .snack-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            font-family: 'Arial Black', sans-serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        /* Etiketler için daha canlı renkler */
+        .snack-tag {
+            background-color: #ff4500; /* Turuncu */
+            color: white;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="calve.html">
+                    <img src="img/1880089.avif" alt="Calve Logo" class="nav-logo">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="calve.html">Ana Sayfa</a></li>
+                <li><a href="soslar.html">Ürünler</a></li>
+                <li class="dropdown">
+                    <a href="tarifler.html" class="dropbtn">Tarifler <i class="fa fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="tarifler.html">Tüm Tarifler</a>
+                        <a href="aksamyemegi.html">Akşam Yemeği</a>
+                        <a href="pratik.html">Pratik Atıştırmalıklar</a>
+                    </div>
+                </li>
+                <li><a href="calve.html#contact">İletişim</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="snack-hero">
+        <div class="hero-content">
+            <h1>Banmalık Lezzetler</h1>
+            <p>Film geceleri ve arkadaş buluşmaları için en pratik soslu tarifler.</p>
+        </div>
+    </header>
+
+    <section class="section recipes-grid-container">
+        <div class="recipe-grid">
+            
+            <div class="recipe-card">
+                <div class="recipe-img">
+                    <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?q=80&w=1925&auto=format&fit=crop" alt="Cajun Patates">
+                    <span class="snack-tag">Film Keyfi</span>
+                </div>
+                <div class="recipe-info">
+                    <h3>Cajun Baharatlı Patates</h3>
+                    <p>Fırında çıtır çıtır patatesler. Calve Ketçap ve Mayonez karışımıyla banmalık şölen.</p>
+                    <a href="#" class="btn-read">Hızlı Tarif</a>
+                </div>
+            </div>
+
+            <div class="recipe-card">
+                <div class="recipe-img">
+                    <img src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?q=80&w=1935&auto=format&fit=crop" alt="Nachos">
+                    <span class="snack-tag">Parti Zamanı</span>
+                </div>
+                <div class="recipe-info">
+                    <h3>Cheddar Soslu Nachos</h3>
+                    <p>Mısır cipsleri üzerinde eriyen Calve Cheddar Sos, jalapeno biberi ve kıyma.</p>
+                    <a href="#" class="btn-read">Hızlı Tarif</a>
+                </div>
+            </div>
+
+            <div class="recipe-card">
+                <div class="recipe-img">
+                    <img src="https://images.unsplash.com/photo-1639024471283-03518883512d?q=80&w=2070&auto=format&fit=crop" alt="Soğan Halkası">
+                    <span class="snack-tag">Çıtır Lezzet</span>
+                </div>
+                <div class="recipe-info">
+                    <h3>Altın Soğan Halkaları</h3>
+                    <p>Dışı galeta unlu, içi yumuşacık. Calve Barbekü ve Ranch sos ile harika gider.</p>
+                    <a href="#" class="btn-read">Hızlı Tarif</a>
+                </div>
+            </div>
+
+            <div class="recipe-card">
+                <div class="recipe-img">
+                    <img src="https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?q=80&w=2070&auto=format&fit=crop" alt="Tavuk Parçaları">
+                    <span class="snack-tag">Protein</span>
+                </div>
+                <div class="recipe-info">
+                    <h3>Çıtır Tavuk Topları</h3>
+                    <p>Ev yapımı, katkısız nuggets. Calve Köri Sos ile lezzeti ikiye katlayın.</p>
+                    <a href="#" class="btn-read">Hızlı Tarif</a>
+                </div>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="recipe-img">
+                    <img src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?q=80&w=1969&auto=format&fit=crop" alt="Sebze Tabağı">
+                    <span class="snack-tag">Hafif Seçim</span>
+                </div>
+                <div class="recipe-info">
+                    <h3>Sebzeli Dip Sos Tabağı</h3>
+                    <p>Havuç ve salatalık dilimleri. Yanında Calve Yoğurtlu & Naneli dip sos.</p>
+                    <a href="#" class="btn-read">Hızlı Tarif</a>
+                </div>
+            </div>
+</div>
+        </div>
+    </section>
+
+    <div style="text-align: center; margin-bottom: 50px; display: flex; gap: 10px; justify-content: center;">
+        <a href="aksamyemegi.html" class="btn-outline">Akşam Yemeği Menüsü</a>
+        <a href="calve.html" class="btn-main">Ana Sayfaya Dön</a>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Calve Türkiye - Pratik Lezzetler</p>
+    </footer>
+<style>
+        .sticky-promo {
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 9999;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            font-family: sans-serif; /* Yazı tipi bozulmasın diye */
+        }
+
+        .promo-content {
+            background: linear-gradient(180deg, #e30613, #b30000);
+            color: white;
+            padding: 20px 10px;
+            border-top-left-radius: 15px;
+            border-bottom-left-radius: 15px;
+            box-shadow: -4px 4px 15px rgba(0,0,0,0.3);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 2px solid white;
+            border-right: none;
+            letter-spacing: 1px;
+        }
+
+        .sticky-promo:hover {
+            transform: translateY(-50%) translateX(-5px);
+        }
+
+        .promo-code {
+            background: #ffd700;
+            color: #333;
+            padding: 5px 2px;
+            border-radius: 4px;
+            font-weight: 900;
+            writing-mode: vertical-rl;
+        }
+        
+        .promo-icon {
+            font-size: 20px;
+            transform: rotate(90deg);
+            margin-bottom: 5px;
+            color: #ffd700;
+        }
+    </style>
+
+    <div class="sticky-promo" onclick="kodKopyala()">
+        <div class="promo-content">
+            <i class="fas fa-ticket-alt promo-icon"></i>
+            <span>İLK ALIŞVERİŞTE</span>
+            <span class="promo-code">CALVE20</span>
+            <span>İNDİRİMİ</span>
+        </div>
+    </div>
+
+    <script>
+        function kodKopyala() {
+            const kod = "CALVE20";
+            // Kopyalama işlemi
+            navigator.clipboard.writeText(kod).then(() => {
+                alert("İndirim Kodu Kopyalandı: " + kod + "\nBu kodu ödeme ekranında kullanabilirsiniz!");
+            }).catch(err => {
+                // Eğer otomatik kopyalama çalışmazsa (bazı eski tarayıcılarda)
+                alert("Kodunuz: " + kod);
+            });
+        }
+    </script>
+</body>
+</html>

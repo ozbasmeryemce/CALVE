@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tüm Soslar | Calve Lezzet Ailesi</title>
+    <link rel="stylesheet" href="calve.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Bu sayfaya özel stiller */
+        .sauce-hero {
+            height: 35vh;
+            background: linear-gradient(rgba(227, 6, 19, 0.8), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1623855244183-52fd8d3ce2f7?q=80&w=2069&auto=format&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .sauce-hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        
+        .img-container {
+            height: 220px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 15px;
+        }
+        .img-container img {
+            max-height: 200px;
+            width: auto;
+        }
+
+        /* FAVORİ SİSTEMİ İÇİN EK STİLLER */
+        .product-card { position: relative; } /* Kalp ikonunu konumlandırmak için */
+        
+        .favorite-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 2;
+            color: #999;
+            border: 1px solid #eee;
+        }
+        
+        .favorite-icon:hover { transform: scale(1.1); }
+        
+        /* Aktif Kalp (Kırmızı) */
+        .favorite-icon.aktif { background-color: #ffe6e6; border-color: #e30613; }
+        .favorite-icon.aktif i { font-weight: 900; color: #e30613; }
+
+        /* Navbar İkon Ayarı */
+        .nav-icons { display: flex; align-items: center; gap: 20px; }
+        .fav-icon, .cart-icon { position: relative; cursor: pointer; font-size: 20px; }
+        .badge-count {
+            position: absolute; top: -8px; right: -8px;
+            background: #e30613; color: white;
+            font-size: 10px; padding: 2px 5px; border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="calve.html">
+                    <img src="img/1880089.avif" alt="Calve Logo" class="nav-logo">
+                </a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="calve.html">Ana Sayfa</a></li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">Ürünler <i class="fa fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="soslar.html">Diğer Soslar</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">Tarifler <i class="fa fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="aksamyemegi.html">Akşam Yemeği</a>
+                        <a href="pratik.html">Pratik Atıştırmalıklar</a>
+                    </div>
+                </li>
+                <li><a href="calve.html#about">Hakkımızda</a></li>
+                <li><a href="calve.html#contact">İletişim</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="profil.html" class="user-icon" id="user-menu" style="display: flex; align-items: center; gap: 5px; text-decoration: none; color: #333;">
+                    <i class="fas fa-user"></i>
+                    <span id="user-name-display" style="font-size: 14px; font-weight: bold;"></span>
+                </a>
+
+                <div class="fav-icon" onclick="favorileriAc()">
+                    <i class="far fa-heart"></i>
+                    <span id="fav-count" class="badge-count">0</span>
+                </div>
+
+                <div class="cart-icon" onclick="sepetiAc()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="badge-count">0</span>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <header class="sauce-hero">
+        <div class="hero-content">
+            <h1>Calve Lezzet Ailesi</h1>
+            <p>Sofraların vazgeçilmezi olan tüm sos çeşitlerimiz.</p>
+        </div>
+    </header>
+
+    <section class="section products">
+        <div class="product-grid">
+
+            <div class="product-card">
+                <div class="favorite-icon" onclick="favoriIslemi('Calve Ketçap', '89.95', 'img/ketçap.webp', this)">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="img-container">
+                    <img src="img/ketçap.webp" alt="Ketçap">
+                </div>
+                <h3>Calve Ketçap</h3>
+                <p class="price">89.95TL</p>
+                <button class="add-to-cart" onclick="sepeteEkle('Calve Ketçap', 89.95, 'img/ketçap.webp')">Sepete Ekle</button>
+            </div>
+
+            <div class="product-card">
+                <div class="favorite-icon" onclick="favoriIslemi('Calve Mayonez', '154.95', 'img/MAY.webp', this)">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="img-container">
+                    <img src="img/MAY.webp" alt="Mayonez">
+                </div>
+                <h3>Calve Mayonez</h3>
+                <p class="price">154.95 TL</p>
+                <button class="add-to-cart" onclick="sepeteEkle('Calve Mayonez', 154.95, 'img/MAY.webp')">Sepete Ekle</button>
+            </div>
+
+            <div class="product-card">
+                <div class="favorite-icon" onclick="favoriIslemi('Barbekü Sos', '99.00', 'img/barbekü.jpg', this)">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="img-container">
+                    <img src="img/barbekü.jpg" alt="Barbekü">
+                </div>
+                <h3>Barbekü Sos</h3>
+                <p class="price">99.00 TL</p>
+                <button class="add-to-cart" onclick="sepeteEkle('Barbekü Sos', 99.00, 'img/barbekü.jpg')">Sepete Ekle</button>
+            </div>
+
+            <div class="product-card">
+                <div class="favorite-icon" onclick="favoriIslemi('Ranch Sos', '119.99', 'img/ranch.avif', this)">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="img-container">
+                    <img src="img/ranch.avif" alt="Ranch Sos">
+                </div>
+                <h3>Calve Ranch Sos</h3>
+                <p class="price">119.99 TL</p>
+                <button class="add-to-cart" onclick="sepeteEkle('Ranch Sos', 119.99, 'img/ranch.avif')">Sepete Ekle</button>
+            </div>
+
+            <div class="product-card">
+                <div class="favorite-icon" onclick="favoriIslemi('Cheddar Sos', '99.99', 'img/cheddar.avif', this)">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="img-container">
+                    <img src="img/cheddar.avif" alt="Cheddar Sos">
+                </div>
+                <h3>Cheddar Sos</h3>
+                <p class="price">99.99 TL</p>
+                <button class="add-to-cart" onclick="sepeteEkle('Cheddar Sos', 99.99, 'img/cheddar.avif')">Sepete Ekle</button>
+            </div>
+
+            <div class="product-card">
+                <div class="favorite-icon" onclick="favoriIslemi('Acı Sos', '99.95', 'img/acısos.avif', this)">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="img-container">
+                    <img src="img/acısos.avif" alt="Acı Sos">
+                </div>
+                <h3>Calve Acı Sos</h3>
+                <p class="price">99.95 TL</p>
+                <button class="add-to-cart" onclick="sepeteEkle('Acı Sos', 99.95, 'img/acısos.avif')">Sepete Ekle</button>
+            </div>
+
+            <div class="product-card">
+                <div class="favorite-icon" onclick="favoriIslemi('Ballı Hardal', '139.90', 'img/ballıhardal.avif', this)">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="img-container">
+                    <img src="img/ballıhardal.avif" alt="Ballı Hardal">
+                </div>
+                <h3>Ballı Hardal</h3>
+                <p class="price">139.90 TL</p>
+                <button class="add-to-cart" onclick="sepeteEkle('Ballı Hardal', 139.90, 'img/ballıhardal.avif')">Sepete Ekle</button>
+            </div>
+
+            <div class="product-card">
+                <div class="favorite-icon" onclick="favoriIslemi('Köri Sos', '99.99', 'img/köri.avif', this)">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="img-container">
+                    <img src="img/köri.avif" alt="Köri Sos">
+                </div>
+                <h3>Calve Köri Sos</h3>
+                <p class="price">99.99TL</p>
+                <button class="add-to-cart" onclick="sepeteEkle('Köri Sos', 99.99, 'img/köri.avif')">Sepete Ekle</button>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="cart-overlay" class="cart-overlay" onclick="kapatTumMenuleri()"></div>
+
+    <div id="side-cart" class="side-cart">
+        <div class="cart-header">
+            <h2>Sepetim (<span id="cart-total-count">0</span>)</h2>
+            <span class="close-btn" onclick="sepetiKapat()">&times;</span>
+        </div>
+        <div class="cart-body" id="cart-body"><p class="empty-msg">Sepetiniz boş.</p></div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Toplam:</span>
+                <span id="cart-total-price">0.00 TL</span>
+            </div>
+            <button class="btn-checkout" onclick="odemeYapSayfasinaGit()">Ödeme Adımına Geç</button>
+            <button class="btn-continue" onclick="sepetiKapat()">Alışverişe Devam Et</button>
+        </div>
+    </div>
+
+    <div id="side-fav" class="side-cart">
+        <div class="cart-header">
+            <h2>Favorilerim</h2>
+            <span class="close-btn" onclick="favorileriKapat()">&times;</span>
+        </div>
+        <div class="cart-body" id="fav-body">
+            <p class="empty-msg" style="text-align:center; padding:20px;">Favori listeniz boş.</p>
+        </div>
+        <div class="cart-footer">
+            <button class="btn-continue" onclick="favorileriKapat()">Kapat</button>
+        </div>
+    </div>
+
+    <footer class="footer"><p>&copy; 2025 Calve Türkiye - Tüm Soslar</p></footer>
+
+    <script>
+        // --- SAYFA YÜKLENİNCE ---
+        window.addEventListener('load', function() {
+            if (!localStorage.getItem('calveKullaniciAdi')) {
+                localStorage.removeItem('calveSepet');
+            }
+            
+            sepetiGuncelle();
+            favorileriListele();
+            kalpleriBoya(); // Sayfadaki kalplerin durumunu güncelle
+            
+            const kayitliIsim = localStorage.getItem('calveKullaniciAdi');
+            const userDisplay = document.getElementById('user-name-display');
+            
+            if (kayitliIsim && userDisplay) {
+                userDisplay.innerText = `Merhaba, ${kayitliIsim}`;
+                document.getElementById('user-menu').style.color = "#28a745";
+                document.getElementById('user-menu').href = "profil.html";
+            }
+        });
+
+        // GLOBAL DEĞİŞKEN
+        let sepetUrunleri = JSON.parse(localStorage.getItem('calveSepet')) || [];
+
+        // MENÜ YÖNETİMİ
+        function kapatTumMenuleri() {
+            sepetiKapat();
+            favorileriKapat();
+        }
+
+        // --- SEPET İŞLEMLERİ ---
+        function sepetiAc() {
+            document.getElementById('side-cart').classList.add('active');
+            document.getElementById('cart-overlay').classList.add('active');
+        }
+        function sepetiKapat() {
+            document.getElementById('side-cart').classList.remove('active');
+            if(!document.getElementById('side-fav').classList.contains('active')){
+                document.getElementById('cart-overlay').classList.remove('active');
+            }
+        }
+        function sepeteEkle(ad, fiyat, resim) {
+            let mevcut = sepetUrunleri.find(u => u.ad === ad);
+            if (mevcut) { mevcut.adet++; } 
+            else { sepetUrunleri.push({ ad: ad, fiyat: fiyat, resim: resim, adet: 1 }); }
+            kaydetVeGuncelle();
+            sepetiAc();
+        }
+        function adetDegistir(index, miktar) {
+            sepetUrunleri[index].adet += miktar;
+            if (sepetUrunleri[index].adet < 1) sepetUrunleri.splice(index, 1);
+            kaydetVeGuncelle();
+        }
+        function urunuSil(index) {
+            sepetUrunleri.splice(index, 1);
+            kaydetVeGuncelle();
+        }
+        function kaydetVeGuncelle() {
+            localStorage.setItem('calveSepet', JSON.stringify(sepetUrunleri));
+            sepetiGuncelle();
+        }
+        function sepetiGuncelle() {
+            const body = document.getElementById('cart-body');
+            const totalCount = document.getElementById('cart-total-count');
+            const navCount = document.getElementById('cart-count');
+            const totalPrice = document.getElementById('cart-total-price');
+
+            let toplamTutar = 0;
+            let toplamAdet = 0;
+            sepetUrunleri.forEach(u => {
+                toplamTutar += u.fiyat * u.adet;
+                toplamAdet += u.adet;
+            });
+
+            if (navCount) navCount.innerText = toplamAdet;
+            if (totalCount) totalCount.innerText = toplamAdet;
+            if (totalPrice) totalPrice.innerText = toplamTutar.toFixed(2) + " TL";
+
+            if (body) {
+                body.innerHTML = "";
+                if (sepetUrunleri.length === 0) {
+                    body.innerHTML = '<p class="empty-msg">Sepetiniz boş.</p>';
+                } else {
+                    sepetUrunleri.forEach((u, i) => {
+                        body.innerHTML += `
+                            <div class="cart-item-row" style="display:flex; align-items:center; gap:10px; margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px;">
+                                <img src="${u.resim}" style="width:60px; height:60px; object-fit:contain;">
+                                <div style="flex:1;">
+                                    <h4 style="margin:0; font-size:14px;">${u.ad}</h4>
+                                    <div style="font-size:13px; color:#e30613; font-weight:bold;">${(u.fiyat * u.adet).toFixed(2)} TL</div>
+                                </div>
+                                <div style="display:flex; background:#f5f5f5; border-radius:5px;">
+                                    <button onclick="adetDegistir(${i}, -1)" style="border:none; background:none; cursor:pointer;">-</button>
+                                    <span style="padding:0 5px; font-weight:bold;">${u.adet}</span>
+                                    <button onclick="adetDegistir(${i}, 1)" style="border:none; background:none; cursor:pointer;">+</button>
+                                </div>
+                                <button onclick="urunuSil(${i})" style="border:none; background:none; color:#999; margin-left:5px;"><i class="fas fa-trash"></i></button>
+                            </div>`;
+                    });
+                }
+            }
+        }
+
+        // --- FAVORİ İŞLEMLERİ ---
+        function favorileriAc() {
+            document.getElementById('side-fav').classList.add('active');
+            document.getElementById('cart-overlay').classList.add('active');
+        }
+        function favorileriKapat() {
+            document.getElementById('side-fav').classList.remove('active');
+            if(!document.getElementById('side-cart').classList.contains('active')){
+                document.getElementById('cart-overlay').classList.remove('active');
+            }
+        }
+        function favoriIslemi(ad, fiyat, resim, kalpKutusu) {
+            let favoriler = JSON.parse(localStorage.getItem('basitFavoriler')) || [];
+            let varMi = favoriler.find(urun => urun.ad === ad);
+
+            if (varMi) {
+                favoriler = favoriler.filter(urun => urun.ad !== ad);
+                if(kalpKutusu) kalpKutusu.classList.remove('aktif');
+            } else {
+                favoriler.push({ ad: ad, fiyat: fiyat, resim: resim });
+                if(kalpKutusu) kalpKutusu.classList.add('aktif');
+            }
+            localStorage.setItem('basitFavoriler', JSON.stringify(favoriler));
+            favorileriListele();
+        }
+        function favorileriListele() {
+            let favoriler = JSON.parse(localStorage.getItem('basitFavoriler')) || [];
+            const sayac = document.getElementById('fav-count');
+            if(sayac) sayac.innerText = favoriler.length;
+
+            const listeAlani = document.getElementById('fav-body');
+            if (!listeAlani) return;
+            listeAlani.innerHTML = "";
+
+            if (favoriler.length === 0) {
+                listeAlani.innerHTML = "<p style='padding:20px; text-align:center;'>Favori listeniz boş.</p>";
+            } else {
+                favoriler.forEach(urun => {
+                    listeAlani.innerHTML += `<div style="display:flex; gap:10px; margin-bottom:10px; border-bottom:1px solid #eee; padding-bottom:10px;">
+                        <img src="${urun.resim}" width="50" style="object-fit:contain">
+                        <div><b>${urun.ad}</b><br>${urun.fiyat} TL</div>
+                    </div>`;
+                });
+            }
+        }
+        function kalpleriBoya() {
+            let favoriler = JSON.parse(localStorage.getItem('basitFavoriler')) || [];
+            const tumKalpler = document.querySelectorAll('.favorite-icon');
+            tumKalpler.forEach(kalp => {
+                let tiklamaKodu = kalp.getAttribute('onclick');
+                favoriler.forEach(fav => {
+                    if(tiklamaKodu.includes(fav.ad)) {
+                        kalp.classList.add('aktif');
+                    }
+                });
+            });
+        }
+
+        // --- ÖDEME GÜVENLİĞİ ---
+        function odemeYapSayfasinaGit() {
+            if (sepetUrunleri.length === 0) {
+                alert("Sepetiniz boş! Lütfen ürün ekleyin.");
+                return;
+            }
+            const kullaniciAdi = localStorage.getItem('calveKullaniciAdi');
+            if (kullaniciAdi) {
+                window.location.href = "odeme.html";
+            } else {
+                if(confirm("Satın alma işlemini tamamlamak için üye girişi yapmalısınız. Giriş sayfasına gitmek ister misiniz?")) {
+                    window.location.href = "profil.html";
+                }
+            }
+        }
+        
+    </script>
+    <style>
+        .sticky-promo {
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 9999;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            font-family: sans-serif; /* Yazı tipi bozulmasın diye */
+        }
+
+        .promo-content {
+            background: linear-gradient(180deg, #e30613, #b30000);
+            color: white;
+            padding: 20px 10px;
+            border-top-left-radius: 15px;
+            border-bottom-left-radius: 15px;
+            box-shadow: -4px 4px 15px rgba(0,0,0,0.3);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 2px solid white;
+            border-right: none;
+            letter-spacing: 1px;
+        }
+
+        .sticky-promo:hover {
+            transform: translateY(-50%) translateX(-5px);
+        }
+
+        .promo-code {
+            background: #ffd700;
+            color: #333;
+            padding: 5px 2px;
+            border-radius: 4px;
+            font-weight: 900;
+            writing-mode: vertical-rl;
+        }
+        
+        .promo-icon {
+            font-size: 20px;
+            transform: rotate(90deg);
+            margin-bottom: 5px;
+            color: #ffd700;
+        }
+    </style>
+
+    <div class="sticky-promo" onclick="kodKopyala()">
+        <div class="promo-content">
+            <i class="fas fa-ticket-alt promo-icon"></i>
+            <span>İLK ALIŞVERİŞTE</span>
+            <span class="promo-code">CALVE20</span>
+            <span>İNDİRİMİ</span>
+        </div>
+    </div>
+
+    <script>
+        function kodKopyala() {
+            const kod = "CALVE20";
+            // Kopyalama işlemi
+            navigator.clipboard.writeText(kod).then(() => {
+                alert("İndirim Kodu Kopyalandı: " + kod + "\nBu kodu ödeme ekranında kullanabilirsiniz!");
+            }).catch(err => {
+                // Eğer otomatik kopyalama çalışmazsa (bazı eski tarayıcılarda)
+                alert("Kodunuz: " + kod);
+            });
+        }
+    </script>
+</body>
+</html>
